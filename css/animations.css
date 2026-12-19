@@ -1,0 +1,201 @@
+/* ==========================================================================
+   THE WEDDING OF KEZIA & VAMAN — Choreographed Animations & Motion
+   ========================================================================== */
+
+/* 1. 3D Envelope Opening Choreography */
+.envelope-overlay.is-opening .envelope-header,
+.envelope-overlay.is-opening .envelope-guest-box,
+.envelope-overlay.is-opening .envelope-cta-wrap {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.envelope-overlay.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate3d(-50%, -62%, 10px) scale(1.22);
+}
+
+.envelope-overlay.is-opening .envelope-flap {
+  transform: translateZ(0px) rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-overlay.is-opening .envelope-letter {
+  transform: translate3d(0, -60%, 2px) scale(1.02);
+  transition-delay: 0.34s;
+}
+
+.envelope-overlay.is-opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-overlay.is-opened .envelope-body {
+  transform: translateY(34px) scale(0.95);
+  opacity: 0;
+}
+
+/* Idle Wax Seal Gentle Shimmer Pulse */
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 18px rgba(42, 37, 32, 0.28),
+      0 0 0 0 rgba(183, 152, 99, 0.42),
+      inset 0 2px 4px rgba(255, 248, 228, 0.45),
+      inset 0 -3px 6px rgba(68, 49, 22, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 10px 22px rgba(42, 37, 32, 0.32),
+      0 0 0 10px rgba(183, 152, 99, 0),
+      inset 0 2px 4px rgba(255, 248, 228, 0.55),
+      inset 0 -3px 6px rgba(68, 49, 22, 0.45);
+  }
+}
+
+.wax-seal {
+  animation: sealPulse 3s ease-in-out infinite;
+}
+
+.envelope-overlay.is-opening .wax-seal {
+  animation: none;
+}
+
+/* 2. Slow Ken Burns Cinematic Motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.ken-burns {
+  animation: kenBurnsSlow 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3. Scroll Reveal System */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Staggered delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.32s; }
+.delay-4 { transition-delay: 0.44s; }
+
+/* 4. Gentle Floating Scroll Cue */
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.scroll-cue svg {
+  animation: floatBounce 2.2s ease-in-out infinite;
+}
+
+/* 5. Vinyl Disc Continuous Spin + Equalizer */
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-toggle.is-playing .music-disc-icon {
+  animation: spinDisc 7s linear infinite;
+}
+
+@keyframes eqBounce1 {
+  0%, 100% { height: 4px; }
+  50% { height: 11px; }
+}
+
+@keyframes eqBounce2 {
+  0%, 100% { height: 10px; }
+  50% { height: 3px; }
+}
+
+@keyframes eqBounce3 {
+  0%, 100% { height: 5px; }
+  50% { height: 12px; }
+}
+
+.music-toggle.is-playing .music-eq span:nth-child(1) {
+  animation: eqBounce1 0.9s ease-in-out infinite;
+}
+
+.music-toggle.is-playing .music-eq span:nth-child(2) {
+  animation: eqBounce2 0.75s ease-in-out infinite;
+}
+
+.music-toggle.is-playing .music-eq span:nth-child(3) {
+  animation: eqBounce3 1.05s ease-in-out infinite;
+}
+
+/* 6. New Wish Prepend Entrance */
+@keyframes wishFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wish-card.is-new {
+  animation: wishFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 7. Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ken-burns,
+  .wax-seal,
+  .scroll-cue svg,
+  .music-toggle.is-playing .music-disc-icon,
+  .music-toggle.is-playing .music-eq span {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .envelope-flap,
+  .envelope-letter,
+  .envelope-overlay {
+    transition-duration: 0.2s !important;
+  }
+}
