@@ -183,6 +183,16 @@ window.WEDDING_CONFIG = {
     title: 'Serenade in Ivory (Ambient Piano)'
   },
 
+  /**
+   * Integrasi Google Sheets via Google Apps Script Web App.
+   * Ikuti panduan di README.md lalu tempel URL deployment (.../exec) di bawah ini.
+   * Jika dikosongkan, data tetap berjalan lokal memakai localStorage.
+   */
+  sheets: {
+    scriptUrl: '',
+    timeoutMs: 12000
+  },
+
   initialWishes: [
     {
       id: 'w-1',

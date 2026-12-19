@@ -357,7 +357,46 @@
       </div>
 
       <div id="gift-panel" class="gift-panel">
-        <div class="gift-panel-inner" id="gift-panel-inner"></div>
+        <div class="gift-panel-inner" id="gift-panel-inner">
+          <div id="gift-cards-wrap" class="gift-cards-wrap"></div>
+
+          <!-- Form Konfirmasi Transfer / Tanda Kasih (Tersimpan Privat ke Google Sheets) -->
+          <form id="transfer-form" class="rsvp-form transfer-form" novalidate>
+            <div class="transfer-form-header">
+              <p class="eyebrow eyebrow-spaced">Konfirmasi Pengiriman</p>
+              <h3 class="shipping-title">Konfirmasi Tanda Kasih</h3>
+              <p class="body-copy">Bila berkenan, Anda dapat mengirimkan konfirmasi transfer atau kado fisik agar dapat kami catat dengan baik.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="transfer-name" class="form-label">Nama Pengirim</label>
+              <input id="transfer-name" name="name" type="text" class="form-control" placeholder="Nama lengkap Anda" required maxlength="80" />
+            </div>
+
+            <div class="form-group">
+              <label for="transfer-method" class="form-label">Tujuan Transfer / Pengiriman</label>
+              <select id="transfer-method" name="method" class="form-control" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="transfer-amount" class="form-label">Nominal / Keterangan</label>
+              <input id="transfer-amount" name="amount" type="text" class="form-control" placeholder="Contoh: Rp 500.000 atau Kado Fisik" maxlength="60" />
+            </div>
+
+            <div class="form-group">
+              <label for="transfer-note" class="form-label">Catatan Singkat (Opsional)</label>
+              <textarea id="transfer-note" name="note" class="form-control" placeholder="Contoh: Transfer dari rekening a/n Budi..." maxlength="300"></textarea>
+            </div>
+
+            <p id="transfer-error" class="form-error" role="alert"></p>
+
+            <button id="transfer-submit" type="submit" class="btn btn-primary btn-block">
+              Kirim Konfirmasi Transfer
+            </button>
+
+            <p class="transfer-privacy-note">Data konfirmasi hanya tercatat untuk mempelai di daftar pribadi.</p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -418,12 +457,13 @@
 
         <p id="rsvp-error" class="form-error" role="alert"></p>
 
-        <button type="submit" class="btn btn-primary btn-block">
+        <button id="rsvp-submit" type="submit" class="btn btn-primary btn-block">
           Kirim Konfirmasi &amp; Ucapan
         </button>
       </form>
 
       <!-- Wishes Wall -->
+      <p id="wishes-status" class="wishes-status" aria-live="polite"></p>
       <div id="wishes-list" class="wishes-list reveal reveal-fade" aria-live="polite"></div>
     </section>
 

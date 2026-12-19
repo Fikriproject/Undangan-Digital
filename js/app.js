@@ -9,6 +9,7 @@
   if (!CFG) return;
 
   var STORAGE_KEY = 'wedding_salsabila_nana_wishes_v1';
+  var TRANSFER_STORAGE_KEY = 'wedding_salsabila_nana_transfers_v1';
   var lightboxIndex = 0;
   var toastTimer = null;
   var countdownTimer = null;
@@ -97,6 +98,68 @@
     return cleaned || CFG.meta.defaultGuestName;
   }
 
+  function getGuestRawParam() {
+    var params = new URLSearchParams(window.location.search);
+    return (params.get('to') || params.get('guest') || params.get('nama') || '').trim().slice(0, 80);
+  }
+
+  /* ------------------------------------------------------------------------
+     Google Sheets Integration Helpers (via Google Apps Script Web App)
+     ------------------------------------------------------------------------ */
+  function getSheetsUrl() {
+    var url = CFG.sheets && CFG.sheets.scriptUrl ? String(CFG.sheets.scriptUrl).trim() : '';
+    return /^https:\/\/script\.google\.com\//.test(url) ? url : '';
+  }
+
+  function fetchWithTimeout(url, options) {
+    var timeoutMs = (CFG.sheets && CFG.sheets.timeoutMs) || 12000;
+    if (typeof AbortController === 'undefined') {
+      return fetch(url, options);
+    }
+    var controller = new AbortController();
+    var timer = setTimeout(function () {
+      controller.abort();
+    }, timeoutMs);
+    var opts = Object.assign({}, options, { signal: controller.signal });
+    return fetch(url, opts).finally(function () {
+      clearTimeout(timer);
+    });
+  }
+
+  function postToSheets(payload) {
+    var url = getSheetsUrl();
+    if (!url) {
+      return Promise.resolve({ ok: false, localOnly: true });
+    }
+    return fetchWithTimeout(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  function fetchWishesFromSheets() {
+    var url = getSheetsUrl();
+    if (!url) return Promise.resolve(null);
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    return fetchWithTimeout(url + sep + 'action=wishes', {
+      method: 'GET',
+      redirect: 'follow'
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (data && data.ok && Array.isArray(data.wishes)) {
+        return data.wishes;
+      }
+      return null;
+    });
+  }
+
   function createSvg(pathMarkup, viewBox) {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
@@ -148,6 +211,9 @@
     if ($('guest-name')) $('guest-name').textContent = guestName;
     if ($('rsvp-name') && guestName !== CFG.meta.defaultGuestName) {
       $('rsvp-name').value = guestName;
+    }
+    if ($('transfer-name') && guestName !== CFG.meta.defaultGuestName) {
+      $('transfer-name').value = guestName;
     }
     if ($('rsvp-message')) {
       $('rsvp-message').placeholder = 'Tuliskan ucapan & doa terbaik untuk ' + CFG.couple.displayNames + '...';
@@ -390,9 +456,26 @@
     if ($('gift-title')) $('gift-title').textContent = CFG.gift.title;
     if ($('gift-desc')) $('gift-desc').textContent = CFG.gift.description;
 
-    var inner = $('gift-panel-inner');
+    var inner = $('gift-cards-wrap') || $('gift-panel-inner');
     if (!inner) return;
     inner.textContent = '';
+
+    var methodSelect = $('transfer-method');
+    if (methodSelect) {
+      methodSelect.textContent = '';
+      CFG.gift.accounts.forEach(function (acc) {
+        var opt = document.createElement('option');
+        opt.value = acc.bank + ' - ' + acc.holder;
+        opt.textContent = acc.bank + ' — a/n ' + acc.holder;
+        methodSelect.appendChild(opt);
+      });
+      if (CFG.gift.shipping) {
+        var shipOpt = document.createElement('option');
+        shipOpt.value = 'Kado Fisik';
+        shipOpt.textContent = 'Kado Fisik — ' + CFG.gift.shipping.recipient;
+        methodSelect.appendChild(shipOpt);
+      }
+    }
 
     CFG.gift.accounts.forEach(function (acc) {
       var card = document.createElement('div');
@@ -771,14 +854,127 @@
     if ($('stat-ragu')) $('stat-ragu').textContent = String(ragu);
   }
 
+  function loadTransfers() {
+    try {
+      var raw = localStorage.getItem(TRANSFER_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (_) {}
+    return [];
+  }
+
+  function saveTransferLocal(entry) {
+    try {
+      var list = loadTransfers();
+      list.unshift(entry);
+      localStorage.setItem(TRANSFER_STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function setupTransferForm() {
+    var form = $('transfer-form');
+    var errorEl = $('transfer-error');
+    var submitBtn = $('transfer-submit');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameVal = ($('transfer-name').value || '').trim();
+      var methodVal = ($('transfer-method').value || '').trim();
+      var amountVal = ($('transfer-amount').value || '').trim();
+      var noteVal = ($('transfer-note').value || '').trim();
+
+      if (!nameVal || !methodVal) {
+        if (errorEl) {
+          errorEl.textContent = 'Mohon lengkapi nama pengirim dan tujuan transfer.';
+          errorEl.classList.add('is-visible');
+        }
+        return;
+      }
+
+      if (errorEl) errorEl.classList.remove('is-visible');
+
+      var payload = {
+        type: 'transfer',
+        id: 't-' + Date.now(),
+        name: nameVal,
+        method: methodVal,
+        amount: amountVal,
+        note: noteVal,
+        timestamp: new Date().toISOString()
+      };
+
+      var originalLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
+      }
+
+      postToSheets(payload).then(function (res) {
+        saveTransferLocal(payload);
+        $('transfer-amount').value = '';
+        $('transfer-note').value = '';
+        if (res && res.ok) {
+          showToast('Terima kasih! Konfirmasi tanda kasih Anda berhasil tercatat.');
+        } else if (res && res.localOnly) {
+          showToast('Konfirmasi tersimpan lokal (hubungkan URL Google Sheets di config.js).');
+        } else {
+          showToast('Data tersimpan lokal, namun gagal sinkron ke server.');
+        }
+      }).catch(function () {
+        saveTransferLocal(payload);
+        showToast('Koneksi bermasalah. Konfirmasi tersimpan lokal di perangkat ini.');
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      });
+    });
+  }
+
   function setupRsvp() {
     var wishes = loadWishes();
     renderWishes(wishes, false);
+
+    var statusEl = $('wishes-status');
+    function setStatus(text) {
+      if (!statusEl) return;
+      if (text) {
+        statusEl.textContent = text;
+        statusEl.classList.add('is-visible');
+      } else {
+        statusEl.textContent = '';
+        statusEl.classList.remove('is-visible');
+      }
+    }
+
+    // Fetch live wishes from Google Sheets when scriptUrl is configured
+    if (getSheetsUrl()) {
+      setStatus('Memuat ucapan terbaru...');
+      fetchWishesFromSheets().then(function (remoteWishes) {
+        if (remoteWishes && remoteWishes.length > 0) {
+          wishes = remoteWishes;
+          saveWishes(wishes);
+          renderWishes(wishes, false);
+          setStatus('');
+        } else if (remoteWishes && remoteWishes.length === 0) {
+          setStatus('');
+        } else {
+          setStatus('');
+        }
+      }).catch(function () {
+        setStatus('');
+      });
+    }
 
     var form = $('rsvp-form');
     var attSelect = $('rsvp-attendance');
     var guestsGroup = $('guests-group');
     var errorEl = $('rsvp-error');
+    var submitBtn = $('rsvp-submit');
 
     if (attSelect && guestsGroup) {
       attSelect.addEventListener('change', function () {
@@ -805,23 +1001,50 @@
       if (errorEl) errorEl.classList.remove('is-visible');
 
       var newWish = {
+        type: 'rsvp',
         id: 'w-' + Date.now(),
         name: nameVal,
         attendance: attVal,
         guests: guestsVal,
         message: msgVal,
+        guestParam: getGuestRawParam(),
         timestamp: new Date().toISOString()
       };
 
-      wishes.unshift(newWish);
-      saveWishes(wishes);
-      renderWishes(wishes, true);
+      var originalLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
+      }
 
-      var listEl = $('wishes-list');
-      if (listEl) listEl.scrollTo({ top: 0, behavior: 'smooth' });
+      postToSheets(newWish).then(function (res) {
+        wishes.unshift(newWish);
+        saveWishes(wishes);
+        renderWishes(wishes, true);
 
-      $('rsvp-message').value = '';
-      showToast('Terima kasih atas konfirmasi & doa restu Anda!');
+        var listEl = $('wishes-list');
+        if (listEl) listEl.scrollTo({ top: 0, behavior: 'smooth' });
+
+        $('rsvp-message').value = '';
+        if (res && res.ok) {
+          showToast('Terima kasih! Konfirmasi & doa restu Anda sudah tersimpan.');
+        } else if (res && res.localOnly) {
+          showToast('Tersimpan lokal (hubungkan URL Google Sheets di config.js).');
+        } else {
+          showToast('Ucapan tersimpan lokal, namun gagal sinkron ke server.');
+        }
+      }).catch(function () {
+        wishes.unshift(newWish);
+        saveWishes(wishes);
+        renderWishes(wishes, true);
+        $('rsvp-message').value = '';
+        showToast('Koneksi bermasalah. Ucapan tersimpan lokal di perangkat ini.');
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      });
     });
   }
 
@@ -961,6 +1184,7 @@
     setupEnvelope();
     setupCountdown();
     setupLightbox();
+    setupTransferForm();
     setupRsvp();
     setupObservers();
     setupAmbientParticles();
