@@ -189,7 +189,7 @@ window.WEDDING_CONFIG = {
    * Jika dikosongkan, data tetap berjalan lokal memakai localStorage.
    */
   sheets: {
-    scriptUrl: '',
+    scriptUrl: 'https://script.google.com/macros/s/AKfycbzfuB0riXvkwcTP2ApA39N-8l-Ki8Y15cZHvX4P7CV6RtomS4j8W_zgtGjskBWGmzQ/exec',
     timeoutMs: 12000
   },
 
