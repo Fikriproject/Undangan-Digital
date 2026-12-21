@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE WEDDING OF KEZIA & VAMAN — Luxury Minimalist Editorial Stylesheet
+   THE WEDDING OF SALSABILA & NANA — Luxury Minimalist Editorial Stylesheet
    Inspired by Invitato (@invitato.id — template-vamankezia)
    ========================================================================== */
 
@@ -125,6 +125,42 @@ a {
   height: 100%;
   pointer-events: none;
   z-index: 4;
+}
+
+/* Hairline Gold Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 500;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+body.invitation-revealed .scroll-progress {
+  opacity: 0.92;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .scroll-progress {
+    left: 50%;
+    right: auto;
+    transform-origin: left center;
+    width: 520px;
+    margin-left: -260px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scroll-progress {
+    width: var(--column-width);
+  }
 }
 
 /* Typography Helpers */
@@ -1925,11 +1961,12 @@ textarea.form-control {
 
 .closing-photo {
   position: absolute;
-  inset: 0;
+  inset: -28px 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 56px);
   object-fit: cover;
   object-position: center 20%;
+  will-change: transform;
 }
 
 .closing-scrim {
@@ -2115,11 +2152,18 @@ textarea.form-control {
   max-width: 392px;
   padding: 7px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(251, 249, 245, 0.9);
-  border: 1px solid rgba(183, 152, 99, 0.38);
+  background: rgba(251, 249, 245, 0.86);
+  border: 1px solid rgba(183, 152, 99, 0.34);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 34px rgba(36, 31, 26, 0.16);
+  box-shadow: 0 10px 28px rgba(36, 31, 26, 0.13);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.floating-nav.is-scrolled {
+  background: rgba(251, 249, 245, 0.96);
+  border-color: rgba(183, 152, 99, 0.5);
+  box-shadow: 0 14px 36px rgba(36, 31, 26, 0.2);
 }
 
 .nav-item {

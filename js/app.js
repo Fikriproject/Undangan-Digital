@@ -280,7 +280,7 @@
     container.textContent = '';
     CFG.story.forEach(function (item, idx) {
       var el = document.createElement('article');
-      el.className = 'timeline-item reveal reveal-up delay-' + Math.min(idx + 1, 4);
+      el.className = 'timeline-item reveal reveal-left delay-' + Math.min(idx + 1, 4);
 
       var dot = document.createElement('span');
       dot.className = 'timeline-dot';
@@ -424,13 +424,16 @@
     if (!grid) return;
     grid.textContent = '';
 
+    var pairCount = 0;
     CFG.gallery.forEach(function (item, index) {
       var btn = document.createElement('button');
       btn.type = 'button';
+      var isFull = item.span === 'wide' || item.span === 'featured' || item.span === 'tall';
       var spanClass = item.span === 'wide' ? ' is-wide' :
         item.span === 'featured' ? ' is-featured' :
         item.span === 'tall' ? ' is-tall' : '';
-      btn.className = 'gallery-item reveal reveal-scale' + spanClass;
+      var revealAnim = isFull ? 'reveal-scale' : ((pairCount++ % 2 === 0) ? 'reveal-left' : 'reveal-right');
+      btn.className = 'gallery-item reveal ' + revealAnim + spanClass;
       btn.setAttribute('aria-label', 'View photo: ' + item.caption);
 
       var img = document.createElement('img');
@@ -589,14 +592,44 @@
         window.WeddingMusic.start();
       }
 
-      if (overlay) overlay.classList.add('is-opening');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        if (overlay) overlay.classList.add('is-opened');
+        document.body.classList.remove('envelope-locked');
+        document.body.classList.add('invitation-revealed');
+        if (musicBtn) musicBtn.classList.remove('is-hidden');
+        if (floatUi) floatUi.classList.remove('is-hidden');
+        return;
+      }
+
+      // Stage 1: Header/CTA dissolve, wax seal lifts, body settles down
+      if (overlay) overlay.classList.add('stage-unseal');
+
+      // Stage 2: Flap hinges open cleanly in 3D above pocket (z=7px)
+      setTimeout(function () {
+        if (overlay) overlay.classList.add('stage-flap');
+      }, 180);
+
+      // Stage 3: Flap drops silently behind card (z=0), letter rises with soft shadow
+      setTimeout(function () {
+        if (overlay) overlay.classList.add('stage-letter');
+      }, 580);
+
+      // Stage 4: Pocket glides down, card blooms, overlay cross-fades into Hero cascade
+      setTimeout(function () {
+        if (overlay) overlay.classList.add('stage-reveal');
+        document.body.classList.remove('envelope-locked');
+        document.body.classList.add('invitation-revealed');
+      }, 1650);
+
+      setTimeout(function () {
+        if (musicBtn) musicBtn.classList.remove('is-hidden');
+        if (floatUi) floatUi.classList.remove('is-hidden');
+      }, 1900);
 
       setTimeout(function () {
         if (overlay) overlay.classList.add('is-opened');
-        document.body.classList.remove('envelope-locked');
-        if (musicBtn) musicBtn.classList.remove('is-hidden');
-        if (floatUi) floatUi.classList.remove('is-hidden');
-      }, 1150);
+      }, 2500);
     }
 
     if (trigger) {
@@ -1065,15 +1098,23 @@
 
       reveals.forEach(function (el) { revealObs.observe(el); });
 
-      // Active navigation pill tracking
+      // Active navigation pill tracking with smooth-click flicker suppression
       var navItems = document.querySelectorAll('.floating-nav .nav-item');
       var navMap = {};
+      var navClickLockUntil = 0;
       navItems.forEach(function (item) {
-        navMap[item.getAttribute('data-section')] = item;
+        var secKey = item.getAttribute('data-section');
+        navMap[secKey] = item;
+        item.addEventListener('click', function () {
+          navClickLockUntil = Date.now() + 700;
+          navItems.forEach(function (n) { n.classList.remove('is-active'); });
+          item.classList.add('is-active');
+        });
       });
 
       var trackedIds = ['home', 'couple', 'event', 'gallery', 'rsvp'];
       var sectionObs = new IntersectionObserver(function (entries) {
+        if (Date.now() < navClickLockUntil) return;
         entries.forEach(function (entry) {
           if (entry.isIntersecting && navMap[entry.target.id]) {
             navItems.forEach(function (n) { n.classList.remove('is-active'); });
@@ -1089,6 +1130,75 @@
     } else {
       reveals.forEach(function (el) { el.classList.add('reveal-visible'); });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Silky 60fps Scroll Effects: Progress Bar, Hero & Closing Parallax, Nav Depth
+     ------------------------------------------------------------------------ */
+  function setupScrollEffects() {
+    var progressBar = $('scroll-progress');
+    var heroSection = $('home');
+    var heroMedia = $('hero-media-parallax');
+    var heroContent = $('hero-content-parallax');
+    var closingSection = $('closing');
+    var closingPhoto = $('closing-photo');
+    var floatingNav = document.querySelector('.floating-nav');
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+
+      if (progressBar) {
+        progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+
+      if (floatingNav) {
+        floatingNav.classList.toggle('is-scrolled', scrollY > 120);
+      }
+
+      if (prefersReduced) return;
+
+      // Hero subtle depth parallax & content gentle fade
+      if (heroSection) {
+        var heroH = heroSection.offsetHeight || window.innerHeight;
+        if (scrollY <= heroH + 60) {
+          var p = Math.min(1, scrollY / heroH);
+          if (heroMedia) {
+            heroMedia.style.transform = 'translate3d(0, ' + (scrollY * 0.16).toFixed(1) + 'px, 0)';
+          }
+          if (heroContent) {
+            heroContent.style.transform = 'translate3d(0, ' + (-scrollY * 0.08).toFixed(1) + 'px, 0)';
+            heroContent.style.opacity = String(Math.max(0.25, 1 - p * 0.85).toFixed(3));
+          }
+        }
+      }
+
+      // Closing banner subtle photographic parallax
+      if (closingSection && closingPhoto) {
+        var rect = closingSection.getBoundingClientRect();
+        var vh = window.innerHeight;
+        if (rect.top < vh && rect.bottom > 0) {
+          var norm = (rect.top + rect.height * 0.5 - vh * 0.5) / (vh + rect.height);
+          var shift = Math.max(-24, Math.min(24, norm * 48));
+          closingPhoto.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
+        }
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   }
 
   /* ------------------------------------------------------------------------
@@ -1187,6 +1297,7 @@
     setupTransferForm();
     setupRsvp();
     setupObservers();
+    setupScrollEffects();
     setupAmbientParticles();
   }
 

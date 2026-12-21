@@ -18,10 +18,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=3" />
-  <link rel="stylesheet" href="css/animations.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/animations.css?v=4" />
 </head>
 <body class="envelope-locked">
+
+  <!-- Gold Reading Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Ambient Floating Champagne Dust Canvas -->
   <canvas id="ambient-particles" aria-hidden="true"></canvas>
@@ -112,22 +115,22 @@
 
     <!-- 1. HERO EDITORIAL COVER -->
     <section id="home" class="hero-section">
-      <div class="hero-media">
-        <img id="hero-photo" class="ken-burns" src="assets/images/salsa-nana-hero.jpg" alt="The Wedding of Salsabila dan Nana" />
+      <div id="hero-media-parallax" class="hero-media">
+        <img id="hero-photo" src="assets/images/salsa-nana-hero.jpg" alt="The Wedding of Salsabila dan Nana" />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-frame" aria-hidden="true"></div>
 
-      <div class="hero-content">
-        <p class="hero-eyebrow" data-config="meta.eyebrow">The Wedding of</p>
-        <h1 class="hero-names">
+      <div id="hero-content-parallax" class="hero-content">
+        <p class="hero-eyebrow hero-stagger hs-1" data-config="meta.eyebrow">The Wedding of</p>
+        <h1 class="hero-names hero-stagger hs-2">
           <span id="hero-bride">Salsabila</span>
           <span class="amp">&amp;</span>
           <span id="hero-groom">Nana</span>
         </h1>
-        <div class="hero-date-pill" data-config="displayDateShort">02 · 01 · 2027</div>
-        <p class="hero-tagline" data-config="meta.tagline">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari bahagia kami.</p>
-        <a href="#quote" class="scroll-cue" aria-label="Gulir ke bawah untuk membaca undangan">
+        <div class="hero-date-pill hero-stagger hs-3" data-config="displayDateShort">02 · 01 · 2027</div>
+        <p class="hero-tagline hero-stagger hs-4" data-config="meta.tagline">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari bahagia kami.</p>
+        <a href="#quote" class="scroll-cue hero-stagger hs-5" aria-label="Gulir ke bawah untuk membaca undangan">
           <span>Gulir ke Bawah</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6"></path>
@@ -166,7 +169,7 @@
       <div class="couple-stack">
         <!-- Bride Card -->
         <article class="person-card reveal reveal-up delay-1">
-          <div class="arch-frame">
+          <div class="arch-frame reveal reveal-arch">
             <div class="arch-frame-inner">
               <img id="bride-photo" src="assets/images/salsa-bride.jpg" alt="Widad Salsabila" loading="lazy" />
             </div>
@@ -195,7 +198,7 @@
 
         <!-- Groom Card -->
         <article class="person-card reveal reveal-up delay-2">
-          <div class="arch-frame">
+          <div class="arch-frame reveal reveal-arch delay-1">
             <div class="arch-frame-inner">
               <img id="groom-photo" src="assets/images/nana-groom.jpg" alt="Nana Supriatna" loading="lazy" />
             </div>
@@ -574,8 +577,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Classic Deferred Scripts (Works over file:// and static hosting with zero CORS issues) -->
-  <script defer src="js/config.js?v=3"></script>
-  <script defer src="js/music.js?v=3"></script>
-  <script defer src="js/app.js?v=3"></script>
+  <script defer src="js/config.js?v=4"></script>
+  <script defer src="js/music.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
 </body>
 </html>
