@@ -178,7 +178,7 @@ window.WEDDING_CONFIG = {
   },
 
   music: {
-    customAudioPath: 'assets/music.mp3',
+    customAudioPath: '', // Isi 'assets/music.mp3' jika Anda sudah menaruh file lagu MP3 di folder assets/
     fallbackSynth: true,
     title: 'Serenade in Ivory (Ambient Piano)'
   },
