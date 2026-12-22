@@ -342,7 +342,61 @@ body.invitation-revealed .hero-stagger.hs-5 { transition-delay: 0.74s; }
   animation: wishFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 9. Respect Reduced Motion Preferences */
+/* 9. Luxury Bank Card Periodic Metallic Sheen Sweep */
+@keyframes cardSheenSweep {
+  0%, 62% {
+    transform: translate3d(0, 0, 0) skewX(-24deg);
+  }
+  92%, 100% {
+    transform: translate3d(380%, 0, 0) skewX(-24deg);
+  }
+}
+
+.bank-card::before {
+  animation: cardSheenSweep 4.8s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  will-change: transform;
+}
+
+/* 10. Delicate Botanical Breeze Sway (preserves each corner's mirror flip) */
+@keyframes floralSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes floralSwayFlipX {
+  0%, 100% { transform: scaleX(-1) rotate(0deg); }
+  50% { transform: scaleX(-1) rotate(2deg); }
+}
+
+@keyframes floralSwayFlipY {
+  0%, 100% { transform: scaleY(-1) rotate(0deg); }
+  50% { transform: scaleY(-1) rotate(2deg); }
+}
+
+@keyframes floralSwayFlipXY {
+  0%, 100% { transform: scale(-1) rotate(0deg); }
+  50% { transform: scale(-1) rotate(2deg); }
+}
+
+.floral-tl,
+.floral-arch-br {
+  animation: floralSway 7.8s ease-in-out infinite;
+}
+
+.floral-tr,
+.floral-arch-bl {
+  animation: floralSwayFlipX 8.2s ease-in-out infinite;
+}
+
+.floral-bl {
+  animation: floralSwayFlipY 8.4s ease-in-out infinite;
+}
+
+.floral-br {
+  animation: floralSwayFlipXY 7.4s ease-in-out infinite;
+}
+
+/* 11. Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -353,6 +407,13 @@ body.invitation-revealed .hero-stagger.hs-5 { transition-delay: 0.74s; }
   .ken-burns,
   .wax-seal,
   .scroll-cue svg,
+  .bank-card::before,
+  .floral-tl,
+  .floral-tr,
+  .floral-bl,
+  .floral-br,
+  .floral-arch-br,
+  .floral-arch-bl,
   .music-toggle.is-playing .music-disc-icon,
   .music-toggle.is-playing .music-eq span {
     animation: none !important;

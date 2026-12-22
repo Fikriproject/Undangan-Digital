@@ -315,6 +315,19 @@
       var card = document.createElement('article');
       card.className = 'event-card reveal reveal-up delay-' + Math.min(idx + 1, 2);
 
+      // Subtle diagonal floral corner accents on each event stationery card
+      ['floral-tr', 'floral-bl'].forEach(function (posCls) {
+        var ns = 'http://www.w3.org/2000/svg';
+        var fSvg = document.createElementNS(ns, 'svg');
+        fSvg.setAttribute('class', 'floral-ornament floral-sm ' + posCls);
+        fSvg.setAttribute('viewBox', '0 0 140 140');
+        fSvg.setAttribute('aria-hidden', 'true');
+        var useEl = document.createElementNS(ns, 'use');
+        useEl.setAttribute('href', '#floral-corner');
+        fSvg.appendChild(useEl);
+        card.appendChild(fSvg);
+      });
+
       var badge = document.createElement('span');
       badge.className = 'event-badge';
       badge.textContent = ev.badge;

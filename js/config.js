@@ -158,15 +158,9 @@ window.WEDDING_CONFIG = {
     accounts: [
       {
         bank: 'BCA',
-        number: '0000 0000 0000',
-        holder: 'Widad Salsabila',
+        number: '7745 2914 31',
+        holder: 'Ibnu Rudianto',
         accent: 'Bank Central Asia'
-      },
-      {
-        bank: 'Mandiri',
-        number: '0000 0000 0000 0',
-        holder: 'Nana Supriatna',
-        accent: 'Bank Mandiri'
       }
     ],
     shipping: {

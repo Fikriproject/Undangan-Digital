@@ -18,10 +18,74 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=4" />
-  <link rel="stylesheet" href="css/animations.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/animations.css?v=5" />
 </head>
 <body class="envelope-locked">
+
+  <!-- Reusable Fine-Art Botanical SVG Symbols (Airy, minimal, champagne-gold) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="floral-corner" viewBox="0 0 140 140">
+        <!-- Slender curved corner stem -->
+        <path d="M12 12 C26 12, 54 14, 92 22 C108 25, 122 28, 132 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+        <path d="M12 12 C12 28, 14 56, 22 92 C25 108, 28 122, 24 132" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.72" />
+        <!-- Secondary delicate tendril -->
+        <path d="M26 26 C42 36, 56 44, 68 42" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.52" />
+        <path d="M26 26 C34 42, 42 56, 40 68" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.52" />
+        <!-- Fine tapered leaves along top -->
+        <path d="M56 15 C64 4, 77 3, 84 10 C75 16, 64 18, 56 15 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="0.95" />
+        <path d="M88 21 C98 11, 111 12, 117 20 C106 25, 95 25, 88 21 Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.9" />
+        <!-- Fine tapered leaves along left -->
+        <path d="M15 56 C4 64, 3 77, 10 84 C16 75, 18 64, 15 56 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="0.95" />
+        <path d="M21 88 C11 98, 12 111, 20 117 C25 106, 25 95, 21 88 Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="0.9" />
+        <!-- Small inner bud -->
+        <path d="M68 42 C72 34, 80 34, 82 40 C78 46, 71 46, 68 42 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="0.9" />
+        <!-- Tiny accent dots -->
+        <circle cx="122" cy="18" r="1.4" fill="currentColor" opacity="0.55" />
+        <circle cx="18" cy="122" r="1.4" fill="currentColor" opacity="0.55" />
+        <circle cx="42" cy="68" r="1.6" fill="currentColor" opacity="0.45" />
+        <!-- Open 5-petal corner blossom -->
+        <g transform="translate(26 26)">
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.95" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.95" transform="rotate(72)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.95" transform="rotate(144)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.95" transform="rotate(216)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.95" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="2.6" fill="currentColor" opacity="0.72" />
+        </g>
+      </symbol>
+
+      <symbol id="floral-arch" viewBox="0 0 130 100">
+        <!-- Graceful sweeping stem hugging arch bottom-right corner -->
+        <path d="M10 88 C38 86, 72 78, 96 52 C110 37, 118 22, 120 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.8" />
+        <path d="M72 74 C60 66, 52 54, 48 44" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.58" />
+        <!-- Tapered leaves -->
+        <path d="M36 86 C34 74, 44 65, 53 69 C50 79, 43 85, 36 86 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="0.95" />
+        <path d="M98 50 C110 50, 120 42, 118 33 C107 35, 100 42, 98 50 Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="0.95" />
+        <path d="M110 33 C104 22, 108 12, 117 10 C119 20, 116 28, 110 33 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="0.9" />
+        <!-- Small secondary blossom -->
+        <g transform="translate(50 48)">
+          <path d="M0 -8 C3 -7, 4 -3, 0 0 C-4 -3, -3 -7, 0 -8 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.85" />
+          <path d="M0 -8 C3 -7, 4 -3, 0 0 C-4 -3, -3 -7, 0 -8 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.85" transform="rotate(72)" />
+          <path d="M0 -8 C3 -7, 4 -3, 0 0 C-4 -3, -3 -7, 0 -8 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.85" transform="rotate(144)" />
+          <path d="M0 -8 C3 -7, 4 -3, 0 0 C-4 -3, -3 -7, 0 -8 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.85" transform="rotate(216)" />
+          <path d="M0 -8 C3 -7, 4 -3, 0 0 C-4 -3, -3 -7, 0 -8 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="0.85" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="1.8" fill="currentColor" opacity="0.72" />
+        </g>
+        <!-- Main open blossom -->
+        <g transform="translate(88 62)">
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" transform="rotate(72)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" transform="rotate(144)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" transform="rotate(216)" />
+          <path d="M0 -13 C5 -11, 6 -4, 0 0 C-6 -4, -5 -11, 0 -13 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1" transform="rotate(288)" />
+          <circle cx="0" cy="0" r="2.7" fill="currentColor" opacity="0.8" />
+        </g>
+        <circle cx="20" cy="86" r="1.4" fill="currentColor" opacity="0.55" />
+      </symbol>
+    </defs>
+  </svg>
 
   <!-- Gold Reading Progress Bar -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
@@ -35,7 +99,10 @@
   <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
     <div id="envelope-bg" class="envelope-overlay-bg" style="background-image: url('assets/images/salsa-nana-hero.jpg');" aria-hidden="true"></div>
     <div class="envelope-overlay-vignette" aria-hidden="true"></div>
-    <div class="envelope-inner-frame" aria-hidden="true"></div>
+    <div class="envelope-inner-frame" aria-hidden="true">
+      <svg class="floral-ornament floral-tl" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+      <svg class="floral-ornament floral-br" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+    </div>
 
     <div class="envelope-scene">
       <div class="envelope-header">
@@ -93,7 +160,10 @@
   <aside class="desktop-showcase" aria-hidden="true">
     <img id="showcase-photo" class="showcase-photo ken-burns" src="assets/images/salsa-nana-hero.jpg" alt="Salsabila & Nana" />
     <div class="showcase-scrim"></div>
-    <div class="showcase-frame"></div>
+    <div class="showcase-frame">
+      <svg class="floral-ornament floral-lg floral-tl floral-on-dark" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+      <svg class="floral-ornament floral-lg floral-br floral-on-dark" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+    </div>
     <div class="showcase-content">
       <p class="showcase-monogram" data-config="couple.monogram">S &amp; N</p>
       <p class="showcase-eyebrow" data-config="meta.eyebrow">The Wedding of</p>
@@ -119,7 +189,10 @@
         <img id="hero-photo" src="assets/images/salsa-nana-hero.jpg" alt="The Wedding of Salsabila dan Nana" />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-frame" aria-hidden="true"></div>
+      <div class="hero-frame" aria-hidden="true">
+        <svg class="floral-ornament floral-tl floral-on-dark" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+        <svg class="floral-ornament floral-br floral-on-dark" viewBox="0 0 140 140"><use href="#floral-corner"></use></svg>
+      </div>
 
       <div id="hero-content-parallax" class="hero-content">
         <p class="hero-eyebrow hero-stagger hs-1" data-config="meta.eyebrow">The Wedding of</p>
@@ -142,6 +215,8 @@
     <!-- 2. SACRED VERSE / QUOTE -->
     <section id="quote" class="section section-paper quote-section">
       <div class="quote-card reveal reveal-up">
+        <svg class="floral-ornament floral-sm floral-tr" viewBox="0 0 140 140" aria-hidden="true"><use href="#floral-corner"></use></svg>
+        <svg class="floral-ornament floral-sm floral-bl" viewBox="0 0 140 140" aria-hidden="true"><use href="#floral-corner"></use></svg>
         <p class="quote-monogram" data-config="couple.monogram">S &amp; N</p>
         <div class="ornament-divider" aria-hidden="true">
           <svg viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -173,6 +248,7 @@
             <div class="arch-frame-inner">
               <img id="bride-photo" src="assets/images/salsa-bride.jpg" alt="Widad Salsabila" loading="lazy" />
             </div>
+            <svg class="floral-ornament floral-arch floral-arch-br" viewBox="0 0 130 100" aria-hidden="true"><use href="#floral-arch"></use></svg>
           </div>
           <p class="person-role">Mempelai Wanita</p>
           <h3 class="person-name" id="bride-full-name">Widad Salsabila</h3>
@@ -202,6 +278,7 @@
             <div class="arch-frame-inner">
               <img id="groom-photo" src="assets/images/nana-groom.jpg" alt="Nana Supriatna" loading="lazy" />
             </div>
+            <svg class="floral-ornament floral-arch floral-arch-bl" viewBox="0 0 130 100" aria-hidden="true"><use href="#floral-arch"></use></svg>
           </div>
           <p class="person-role">Mempelai Pria</p>
           <h3 class="person-name" id="groom-full-name">Nana Supriatna</h3>
@@ -577,8 +654,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Classic Deferred Scripts (Works over file:// and static hosting with zero CORS issues) -->
-  <script defer src="js/config.js?v=4"></script>
-  <script defer src="js/music.js?v=4"></script>
-  <script defer src="js/app.js?v=4"></script>
+  <script defer src="js/config.js?v=5"></script>
+  <script defer src="js/music.js?v=5"></script>
+  <script defer src="js/app.js?v=5"></script>
 </body>
 </html>

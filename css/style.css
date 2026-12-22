@@ -117,6 +117,86 @@ a {
   outline-offset: 3px;
 }
 
+/* Reusable Inline SVG Sprite Definitions */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Airy Fine-Art Botanical Corner Florals */
+.floral-ornament {
+  position: absolute;
+  width: clamp(78px, 20vw, 108px);
+  height: auto;
+  color: var(--gold);
+  opacity: 0.56;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floral-lg {
+  width: 148px;
+}
+
+.floral-sm {
+  width: 64px;
+  opacity: 0.38;
+}
+
+.floral-arch {
+  width: 96px;
+  opacity: 0.72;
+  z-index: 3;
+}
+
+.floral-on-dark {
+  color: var(--gold-light);
+  opacity: 0.48;
+}
+
+.floral-tl {
+  top: -2px;
+  left: -2px;
+  transform-origin: 12% 12%;
+}
+
+.floral-tr {
+  top: -2px;
+  right: -2px;
+  transform: scaleX(-1);
+  transform-origin: 88% 12%;
+}
+
+.floral-bl {
+  bottom: -2px;
+  left: -2px;
+  transform: scaleY(-1);
+  transform-origin: 12% 88%;
+}
+
+.floral-br {
+  bottom: -2px;
+  right: -2px;
+  transform: scale(-1);
+  transform-origin: 88% 88%;
+}
+
+.floral-arch-br {
+  bottom: -14px;
+  right: -18px;
+  transform-origin: 80% 80%;
+}
+
+.floral-arch-bl {
+  bottom: -14px;
+  left: -18px;
+  transform: scaleX(-1);
+  transform-origin: 20% 80%;
+}
+
 /* Ambient Floating Particles Canvas */
 #ambient-particles {
   position: fixed;
@@ -1656,9 +1736,37 @@ body.invitation-revealed .scroll-progress {
   border-radius: 16px;
   background: linear-gradient(135deg, #2D2721 0%, #3F372E 60%, #26211C 100%);
   color: var(--ink-light);
-  border: 1px solid rgba(212, 190, 146, 0.38);
-  box-shadow: 0 14px 32px rgba(36, 31, 26, 0.18);
+  border: 1px solid rgba(212, 190, 146, 0.44);
+  box-shadow:
+    0 16px 36px rgba(36, 31, 26, 0.22),
+    inset 0 1px 0 rgba(255, 248, 228, 0.22);
   overflow: hidden;
+}
+
+.bank-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.bank-card::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  left: -120%;
+  width: 75%;
+  height: 150%;
+  z-index: 1;
+  pointer-events: none;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 248, 232, 0.08) 32%,
+    rgba(255, 248, 232, 0.3) 48%,
+    rgba(212, 190, 146, 0.36) 53%,
+    rgba(255, 248, 232, 0.1) 66%,
+    transparent 100%
+  );
 }
 
 .bank-card::after {
@@ -1671,6 +1779,7 @@ body.invitation-revealed .scroll-progress {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(212, 190, 146, 0.18), transparent 70%);
   pointer-events: none;
+  z-index: 0;
 }
 
 .bank-card-top {
