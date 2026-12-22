@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="sealGrad" cx="32%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#CFAF72" />
+      <stop offset="52%" stop-color="#A98750" />
+      <stop offset="100%" stop-color="#7B5E31" />
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#sealGrad)" stroke="#D4BE92" stroke-width="1.6" />
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="#FDF7EC" stroke-opacity="0.48" stroke-width="1" />
+  <text x="32" y="38.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="600" letter-spacing="0.5" fill="#FDF7EC">S&amp;N</text>
+</svg>

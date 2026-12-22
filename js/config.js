@@ -7,7 +7,7 @@
  */
 window.WEDDING_CONFIG = {
   meta: {
-    siteTitle: 'The Wedding of Salsabila & Nana',
+    siteTitle: 'Undangan Pernikahan Salsabila & Nana · 02 Januari 2027',
     eyebrow: 'The Wedding of',
     tagline: 'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari bahagia kami.',
     hashtag: '#SalsabilaNana2027',
